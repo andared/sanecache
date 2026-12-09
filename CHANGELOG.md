@@ -6,6 +6,8 @@ While the major version is 0, the public API may change in any release.
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-10
+
 ### Changed
 
 - `Len` and `Bytes` read only the shard sizes instead of taking a full `Stats` snapshot.
