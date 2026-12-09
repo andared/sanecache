@@ -7,7 +7,7 @@ go 1.25.0
 replace github.com/andared/sanecache => ../
 
 require (
-	github.com/Yiling-J/theine-go v0.6.2
+	github.com/Yiling-J/theine-go v0.6.3
 	github.com/andared/sanecache v0.1.0
 	github.com/dgraph-io/ristretto/v2 v2.4.2
 	github.com/hashicorp/golang-lru/v2 v2.0.7
