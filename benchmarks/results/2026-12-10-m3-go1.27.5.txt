@@ -1,0 +1,277 @@
+Started (UTC): 2026-12-10T09:56:05Z
+go version go1.27.5 darwin/arm64
+Platform: 27.2.1
+CPU: Apple M3
+CPU count: 8
+Commit: 2c4b4a1e4b4bc03480445972d68f64809f2f2ea9
+
+=== Throughput: five runs ===
+goos: darwin
+goarch: arm64
+pkg: github.com/andared/sanecache/benchmarks
+cpu: Apple M3
+BenchmarkGet/sanecache-8         	 4391276	       400.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-8         	 4036045	       254.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-8         	 6433077	       167.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-8         	 7014672	       166.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-8         	 7676871	       152.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-sharded-8 	29261541	        41.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-sharded-8 	25995919	        47.87 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-sharded-8 	29660876	        41.53 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-sharded-8 	30077919	        41.81 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-sharded-8 	29505081	        40.68 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-coarse-clock-8         	34884016	        33.64 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-coarse-clock-8         	35213162	        33.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-coarse-clock-8         	35055686	        33.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-coarse-clock-8         	35291911	        33.56 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-coarse-clock-8         	36067626	        34.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-clear-on-full-8        	59598208	        20.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-clear-on-full-8        	58496398	        19.46 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-clear-on-full-8        	58637174	        22.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-clear-on-full-8        	61426765	        20.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-clear-on-full-8        	63097152	        19.87 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-s3-fifo-8              	58653775	        21.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-s3-fifo-8              	79205526	        21.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-s3-fifo-8              	62433066	        20.50 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-s3-fifo-8              	59102504	        20.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sanecache-s3-fifo-8              	58338328	        21.77 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/otter-8                          	150276979	         7.841 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/otter-8                          	143031532	         9.534 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/otter-8                          	100000000	        12.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/otter-8                          	100000000	        10.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/otter-8                          	133351014	         8.648 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/theine-8                         	85196763	        12.85 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/theine-8                         	85931156	        12.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/theine-8                         	84260544	        13.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/theine-8                         	77823322	        13.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/theine-8                         	85574206	        13.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ristretto-8                      	55730787	        21.97 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ristretto-8                      	57970896	        23.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ristretto-8                      	48224241	        22.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ristretto-8                      	56547316	        24.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ristretto-8                      	55463437	        23.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/golang-lru-expirable-8           	 7157384	       174.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/golang-lru-expirable-8           	 7150434	       165.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/golang-lru-expirable-8           	 7246976	       166.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/golang-lru-expirable-8           	 7204134	       162.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/golang-lru-expirable-8           	 7332706	       166.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttlcache-8                       	 6514923	       184.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttlcache-8                       	 7009920	       172.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttlcache-8                       	 6932305	       172.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttlcache-8                       	 6959670	       180.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttlcache-8                       	 6900135	       174.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sturdyc-8                        	36920188	        32.41 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sturdyc-8                        	36258339	        33.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sturdyc-8                        	36737926	        33.01 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sturdyc-8                        	37611561	        32.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sturdyc-8                        	36962122	        32.63 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/sanecache-8                      	 4762134	       257.6 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-8                      	 4868390	       244.3 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-8                      	 4908291	       246.5 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-8                      	 4863122	       246.0 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-8                      	 4668031	       248.5 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-sharded-8              	13555594	        92.10 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-sharded-8              	13389637	        92.62 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-sharded-8              	13375701	        93.05 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-sharded-8              	10769346	       100.8 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-sharded-8              	12476583	        93.32 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-coarse-clock-8         	14812117	        85.48 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-coarse-clock-8         	14821576	        82.97 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-coarse-clock-8         	14460648	        86.29 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-coarse-clock-8         	14925357	        86.89 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-coarse-clock-8         	14237865	        84.79 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-clear-on-full-8        	14066572	        83.89 ns/op	     117 B/op	       1 allocs/op
+BenchmarkSet/sanecache-clear-on-full-8        	14032330	        89.18 ns/op	     126 B/op	       1 allocs/op
+BenchmarkSet/sanecache-clear-on-full-8        	13910617	        89.79 ns/op	     126 B/op	       1 allocs/op
+BenchmarkSet/sanecache-clear-on-full-8        	12716623	        98.40 ns/op	     123 B/op	       1 allocs/op
+BenchmarkSet/sanecache-clear-on-full-8        	12335790	        92.38 ns/op	     120 B/op	       1 allocs/op
+BenchmarkSet/sanecache-s3-fifo-8              	12797678	        91.87 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-s3-fifo-8              	13338062	       113.2 ns/op	      96 B/op	       1 allocs/op
+BenchmarkSet/sanecache-s3-fifo-8              	11830998	        97.08 ns/op	      97 B/op	       1 allocs/op
+BenchmarkSet/sanecache-s3-fifo-8              	10972782	        92.33 ns/op	      97 B/op	       1 allocs/op
+BenchmarkSet/sanecache-s3-fifo-8              	13172808	        92.72 ns/op	      97 B/op	       1 allocs/op
+BenchmarkSet/otter-8                          	28041396	        43.58 ns/op	      24 B/op	       1 allocs/op
+BenchmarkSet/otter-8                          	26688115	        44.32 ns/op	      24 B/op	       1 allocs/op
+BenchmarkSet/otter-8                          	27599768	        44.49 ns/op	      24 B/op	       1 allocs/op
+BenchmarkSet/otter-8                          	24661882	        49.08 ns/op	      24 B/op	       1 allocs/op
+BenchmarkSet/otter-8                          	27257781	        42.17 ns/op	      24 B/op	       1 allocs/op
+BenchmarkSet/theine-8                         	 6114910	       176.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/theine-8                         	 6868550	       173.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/theine-8                         	 6927712	       178.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/theine-8                         	 6325894	       188.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/theine-8                         	 5662699	       190.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/ristretto-8                      	 3998758	       257.1 ns/op	      98 B/op	       1 allocs/op
+BenchmarkSet/ristretto-8                      	 4702399	       268.0 ns/op	      98 B/op	       1 allocs/op
+BenchmarkSet/ristretto-8                      	 3865839	       265.4 ns/op	      98 B/op	       1 allocs/op
+BenchmarkSet/ristretto-8                      	 4553535	       265.9 ns/op	      98 B/op	       1 allocs/op
+BenchmarkSet/ristretto-8                      	 4427317	       272.1 ns/op	      98 B/op	       1 allocs/op
+BenchmarkSet/golang-lru-expirable-8           	 6553004	       190.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/golang-lru-expirable-8           	 6197539	       195.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/golang-lru-expirable-8           	 6305984	       193.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/golang-lru-expirable-8           	 6129075	       218.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/golang-lru-expirable-8           	 5758819	       223.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/ttlcache-8                       	 4935487	       239.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/ttlcache-8                       	 4429952	       270.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/ttlcache-8                       	 4677058	       247.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/ttlcache-8                       	 4943610	       257.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/ttlcache-8                       	 4786846	       332.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSet/sturdyc-8                        	 4210105	       311.5 ns/op	     161 B/op	       1 allocs/op
+BenchmarkSet/sturdyc-8                        	 4550780	       420.3 ns/op	     166 B/op	       1 allocs/op
+BenchmarkSet/sturdyc-8                        	 6168055	       206.3 ns/op	     154 B/op	       1 allocs/op
+BenchmarkSet/sturdyc-8                        	 6984770	       201.2 ns/op	     154 B/op	       1 allocs/op
+BenchmarkSet/sturdyc-8                        	 7554234	       205.7 ns/op	     155 B/op	       1 allocs/op
+BenchmarkGetSerial/sanecache-8                	18166587	        63.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-8                	19758574	        60.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-8                	20605338	        57.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-8                	22160238	        64.73 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-8                	19220962	        55.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-sharded-8        	20996533	        56.87 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-sharded-8        	21703072	        61.60 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-sharded-8        	20255856	        57.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-sharded-8        	21347089	        67.83 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-sharded-8        	18090712	        68.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-coarse-clock-8   	33010004	        37.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-coarse-clock-8   	35787777	        32.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-coarse-clock-8   	38575440	        32.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-coarse-clock-8   	38330238	        32.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-coarse-clock-8   	33691263	        34.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-clear-on-full-8  	41635584	        30.36 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-clear-on-full-8  	37825008	        29.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-clear-on-full-8  	40399448	        30.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-clear-on-full-8  	40796841	        30.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-clear-on-full-8  	42102308	        30.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-s3-fifo-8        	45681944	        27.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-s3-fifo-8        	45831993	        26.30 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-s3-fifo-8        	45983691	        25.53 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-s3-fifo-8        	45874263	        25.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sanecache-s3-fifo-8        	45896487	        25.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/otter-8                    	29306354	        40.20 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/otter-8                    	30337408	        39.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/otter-8                    	30117048	        40.20 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/otter-8                    	29838466	        39.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/otter-8                    	30600274	        39.68 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/theine-8                   	13818595	        89.08 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGetSerial/theine-8                   	13598786	        87.30 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGetSerial/theine-8                   	13392501	        87.53 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGetSerial/theine-8                   	13960062	        88.06 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGetSerial/theine-8                   	13147928	        94.69 ns/op	      16 B/op	       1 allocs/op
+BenchmarkGetSerial/ristretto-8                	14491674	        82.54 ns/op	       7 B/op	       0 allocs/op
+BenchmarkGetSerial/ristretto-8                	14645822	        81.45 ns/op	       7 B/op	       0 allocs/op
+BenchmarkGetSerial/ristretto-8                	13569492	        82.33 ns/op	       7 B/op	       0 allocs/op
+BenchmarkGetSerial/ristretto-8                	14318349	        84.30 ns/op	       7 B/op	       0 allocs/op
+BenchmarkGetSerial/ristretto-8                	14607824	        82.61 ns/op	       7 B/op	       0 allocs/op
+BenchmarkGetSerial/golang-lru-expirable-8     	26731960	        43.63 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/golang-lru-expirable-8     	27460136	        43.87 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/golang-lru-expirable-8     	27567933	        43.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/golang-lru-expirable-8     	27794719	        43.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/golang-lru-expirable-8     	27443233	        42.93 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/ttlcache-8                 	21155050	        56.70 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/ttlcache-8                 	21157396	        57.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/ttlcache-8                 	19735340	        57.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/ttlcache-8                 	20424010	        58.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/ttlcache-8                 	21004542	        56.36 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sturdyc-8                  	20708995	        58.87 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sturdyc-8                  	17841876	        58.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sturdyc-8                  	20894319	        58.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sturdyc-8                  	20307058	        58.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetSerial/sturdyc-8                  	20620268	        58.47 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-8                    	 7223636	       166.4 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-8                    	 7275852	       165.2 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-8                    	 6788072	       165.9 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-8                    	 7311664	       165.4 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-8                    	 7272808	       166.4 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-sharded-8            	25160110	        49.97 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-sharded-8            	24180364	        49.97 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-sharded-8            	24007461	        49.07 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-sharded-8            	24044822	        49.33 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-sharded-8            	23735565	        48.98 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-coarse-clock-8       	29807832	        40.50 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-coarse-clock-8       	29095435	        41.37 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-coarse-clock-8       	30258615	        40.32 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-coarse-clock-8       	28625924	        42.13 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-coarse-clock-8       	27777697	        42.97 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-clear-on-full-8      	31885177	        37.42 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-clear-on-full-8      	32314527	        37.18 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-clear-on-full-8      	32760441	        36.81 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-clear-on-full-8      	32343051	        36.29 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-clear-on-full-8      	32870295	        36.42 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-s3-fifo-8            	31564688	        38.13 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-s3-fifo-8            	28328360	        37.64 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-s3-fifo-8            	31173588	        37.50 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-s3-fifo-8            	31314116	        39.94 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/sanecache-s3-fifo-8            	29297380	        38.15 ns/op	       9 B/op	       0 allocs/op
+BenchmarkMixed/otter-8                        	90923149	        13.15 ns/op	       2 B/op	       0 allocs/op
+BenchmarkMixed/otter-8                        	99958699	        13.05 ns/op	       2 B/op	       0 allocs/op
+BenchmarkMixed/otter-8                        	86699200	        13.08 ns/op	       2 B/op	       0 allocs/op
+BenchmarkMixed/otter-8                        	94109032	        12.68 ns/op	       2 B/op	       0 allocs/op
+BenchmarkMixed/otter-8                        	95879191	        12.63 ns/op	       2 B/op	       0 allocs/op
+BenchmarkMixed/theine-8                       	22676076	        51.77 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/theine-8                       	23007770	        57.30 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/theine-8                       	20517934	        55.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/theine-8                       	23212814	        49.89 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/theine-8                       	21097417	        55.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/ristretto-8                    	19825740	        70.80 ns/op	      14 B/op	       0 allocs/op
+BenchmarkMixed/ristretto-8                    	18933105	        70.54 ns/op	      14 B/op	       0 allocs/op
+BenchmarkMixed/ristretto-8                    	17332784	        71.22 ns/op	      15 B/op	       0 allocs/op
+BenchmarkMixed/ristretto-8                    	16076595	        75.94 ns/op	      15 B/op	       0 allocs/op
+BenchmarkMixed/ristretto-8                    	13866800	        74.04 ns/op	      15 B/op	       0 allocs/op
+BenchmarkMixed/golang-lru-expirable-8         	 5707783	       215.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/golang-lru-expirable-8         	 6235056	       199.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/golang-lru-expirable-8         	 5469835	       193.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/golang-lru-expirable-8         	 6156582	       196.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/golang-lru-expirable-8         	 5984083	       194.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/ttlcache-8                     	 5201191	       227.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/ttlcache-8                     	 5114788	       231.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/ttlcache-8                     	 5026212	       243.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/ttlcache-8                     	 4636255	       240.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/ttlcache-8                     	 4887741	       245.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMixed/sturdyc-8                      	18060661	        64.43 ns/op	      12 B/op	       0 allocs/op
+BenchmarkMixed/sturdyc-8                      	17869107	        64.79 ns/op	      12 B/op	       0 allocs/op
+BenchmarkMixed/sturdyc-8                      	17911906	        65.10 ns/op	      12 B/op	       0 allocs/op
+BenchmarkMixed/sturdyc-8                      	17986172	        65.47 ns/op	      12 B/op	       0 allocs/op
+BenchmarkMixed/sturdyc-8                      	17489884	        66.08 ns/op	      12 B/op	       0 allocs/op
+PASS
+ok  	github.com/andared/sanecache/benchmarks	300.195s
+
+=== Hit rate: 300000 operations ===
+goos: darwin
+goarch: arm64
+pkg: github.com/andared/sanecache/benchmarks
+cpu: Apple M3
+BenchmarkHitRate/zipf-1.20/sanecache-8         	  300000	        87.29 %hit
+BenchmarkHitRate/zipf-1.20/sanecache-sharded-8 	  300000	        87.27 %hit
+BenchmarkHitRate/zipf-1.20/sanecache-coarse-clock-8         	  300000	        87.26 %hit
+BenchmarkHitRate/zipf-1.20/sanecache-clear-on-full-8        	  300000	        83.12 %hit
+BenchmarkHitRate/zipf-1.20/sanecache-s3-fifo-8              	  300000	        89.13 %hit
+BenchmarkHitRate/zipf-1.20/otter-8                          	  300000	        88.90 %hit
+BenchmarkHitRate/zipf-1.20/theine-8                         	  300000	        89.02 %hit
+BenchmarkHitRate/zipf-1.20/ristretto-8                      	  300000	        87.36 %hit
+BenchmarkHitRate/zipf-1.20/golang-lru-expirable-8           	  300000	        87.29 %hit
+BenchmarkHitRate/zipf-1.20/ttlcache-8                       	  300000	        87.29 %hit
+BenchmarkHitRate/zipf-1.20/sturdyc-8                        	  300000	        84.90 %hit
+BenchmarkHitRate/zipf-1.01/sanecache-8                      	  300000	        65.83 %hit
+BenchmarkHitRate/zipf-1.01/sanecache-sharded-8              	  300000	        65.81 %hit
+BenchmarkHitRate/zipf-1.01/sanecache-coarse-clock-8         	  300000	        65.81 %hit
+BenchmarkHitRate/zipf-1.01/sanecache-clear-on-full-8        	  300000	        57.98 %hit
+BenchmarkHitRate/zipf-1.01/sanecache-s3-fifo-8              	  300000	        71.36 %hit
+BenchmarkHitRate/zipf-1.01/otter-8                          	  300000	        71.51 %hit
+BenchmarkHitRate/zipf-1.01/theine-8                         	  300000	        71.33 %hit
+BenchmarkHitRate/zipf-1.01/ristretto-8                      	  300000	        68.73 %hit
+BenchmarkHitRate/zipf-1.01/golang-lru-expirable-8           	  300000	        65.83 %hit
+BenchmarkHitRate/zipf-1.01/ttlcache-8                       	  300000	        65.83 %hit
+BenchmarkHitRate/zipf-1.01/sturdyc-8                        	  300000	        61.59 %hit
+BenchmarkHitRate/zipf-scan/sanecache-8                      	  300000	        77.96 %hit
+BenchmarkHitRate/zipf-scan/sanecache-sharded-8              	  300000	        77.95 %hit
+BenchmarkHitRate/zipf-scan/sanecache-coarse-clock-8         	  300000	        77.95 %hit
+BenchmarkHitRate/zipf-scan/sanecache-clear-on-full-8        	  300000	        73.70 %hit
+BenchmarkHitRate/zipf-scan/sanecache-s3-fifo-8              	  300000	        80.98 %hit
+BenchmarkHitRate/zipf-scan/otter-8                          	  300000	        80.81 %hit
+BenchmarkHitRate/zipf-scan/theine-8                         	  300000	        80.57 %hit
+BenchmarkHitRate/zipf-scan/ristretto-8                      	  300000	        78.94 %hit
+BenchmarkHitRate/zipf-scan/golang-lru-expirable-8           	  300000	        77.96 %hit
+BenchmarkHitRate/zipf-scan/ttlcache-8                       	  300000	        77.96 %hit
+BenchmarkHitRate/zipf-scan/sturdyc-8                        	  300000	        75.31 %hit
+PASS
+ok  	github.com/andared/sanecache/benchmarks	2.435s
+
+Finished (UTC): 2026-12-10T10:01:10Z
