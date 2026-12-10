@@ -50,7 +50,7 @@ func main() {
 
 ```sh
 go mod init example.com/cache-demo
-go get github.com/andared/sanecache@v0.9.0
+go get github.com/andared/sanecache@v0.9.1
 go run .
 ```
 
