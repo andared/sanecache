@@ -424,58 +424,64 @@ expire only on lookup.
 
 ## How it compares
 
-The `benchmarks/` module, separate so the root stays dependency-free, measures this cache
-against the ones it would replace: `make bench-compare`. Same machine, Go 1.25, 256-byte
-values, a budget of 4096 of them, medians of five runs. Each sanecache row adds a knob to the
-row above; the `S3FIFO` row takes the place of `ClearOnFull`.
+The `benchmarks/` module is separate so the root stays dependency-free. The snapshot
+below was measured on 2026-12-10 with Go 1.27.5 on an Apple M3 (8 logical CPUs),
+macOS 27.2.1, using 256-byte values and a budget of 4096 entries. Timings are
+medians of five default-duration runs with `GOMAXPROCS=8`; `make bench-compare`
+reproduces the scenarios. The [raw output](benchmarks/results/2026-12-10-m3-go1.27.5.txt)
+records all samples and the tested commit.
+
+This was an active desktop, not an isolated benchmark machine. Some samples varied
+substantially: default `Get` ×8 ranged from 152.5 to 400.7 ns/op, and sturdyc
+`Set` ×8 from 201.2 to 420.3 ns/op. Treat the medians as indicative, not a
+stable ranking; rerun the workloads on the target machine before making a choice.
+Each sanecache row adds a knob to the row above; the `S3FIFO` row takes the place
+of `ClearOnFull`.
 
 | ns/op | serial `Get` | `Get` ×8 | `Set` ×8 | 90/10 ×8 |
 |---|---:|---:|---:|---:|
-| sanecache, defaults | 52 | 135 | 235 | 152 |
-| ⤷ `Shards: 16` | 54 | 41 | 94 | 48 |
-| ⤷ + `ClockGranularity` | 31 | 33 | 86 | 40 |
-| ⤷ + `ClearOnFull` | 30 | 20 | 94 | 37 |
-| ⤷ `S3FIFO` instead | 25 | 20 | 95 | 38 |
-| [otter](https://github.com/maypok86/otter) v2 | 70 | 12 | 254 | 27 |
-| [theine](https://github.com/Yiling-J/theine-go) | 90 | 13 | 169 | 54 |
-| [ristretto](https://github.com/dgraph-io/ristretto) v2 | 84 | 21 | 266 | 64 |
-| [sturdyc](https://github.com/viccon/sturdyc) | 65 | 30 | 117 | 64 |
-| [golang-lru](https://github.com/hashicorp/golang-lru) `v2/expirable` | 46 | 140 | 177 | 160 |
-| [ttlcache](https://github.com/jellydator/ttlcache) v3 | 60 | 169 | 254 | 193 |
+| sanecache, defaults | 60.6 | 167.6 | 246.5 | 165.9 |
+| ⤷ `Shards: 16` | 61.6 | 41.8 | 93.1 | 49.3 |
+| ⤷ + `ClockGranularity` | 32.8 | 33.6 | 85.5 | 41.4 |
+| ⤷ + `ClearOnFull` | 30.3 | 20.0 | 89.8 | 36.8 |
+| ⤷ `S3FIFO` instead | 26.0 | 21.1 | 92.7 | 38.1 |
+| [otter](https://github.com/maypok86/otter) v2 | 39.8 | 9.5 | 44.3 | 13.1 |
+| [theine](https://github.com/Yiling-J/theine-go) | 88.1 | 13.8 | 178.9 | 55.1 |
+| [ristretto](https://github.com/dgraph-io/ristretto) v2 | 82.5 | 23.3 | 265.9 | 71.2 |
+| [sturdyc](https://github.com/viccon/sturdyc) | 58.4 | 32.7 | 206.3 | 65.1 |
+| [golang-lru](https://github.com/hashicorp/golang-lru) `v2/expirable` | 43.8 | 166.8 | 195.9 | 196.2 |
+| [ttlcache](https://github.com/jellydator/ttlcache) v3 | 57.2 | 174.9 | 257.6 | 240.8 |
 
-Per lookup this cache is *cheaper* than otter, theine and ristretto, which maintain a
-frequency sketch and ring buffers. What those buy is scaling: otter and theine turn eight
-cores into 6–7x the throughput, this one into 1.3–1.5x with `ClearOnFull` or `S3FIFO`,
-which read under a read lock, and none with LRU, which reads under a write lock. At one
-lookup per request, 20 ns against 12 ns is nothing; it matters when a request does
-thousands of lookups. Writes are the other way round, 86–95 ns against 117–266: an
-admission policy costs more than a lock.
+Serial `Get` removes contention; the parallel columns use eight workers. These
+operations do not all have identical guarantees: for example, ristretto buffers
+writes, while sanecache reports a synchronous `Set` result. Timing alone does not
+establish that two caches are interchangeable.
 
-What usually matters more is how much of a fixed budget turns into hits. 4096 entries
-against 100,000 keys:
+The next table measures hit rate with a 4096-entry budget against 100,000 keys.
+Each result is one run of 300,000 requests with the same seeded workload; writes
+are drained before the next lookup so the comparison focuses on eviction policy.
 
 | %hit | zipf s=1.20 | zipf s=1.01 | zipf + scan |
 |---|---:|---:|---:|
 | sanecache (LRU) | 87.3 | 65.8 | 78.0 |
-| sanecache (ClearOnFull) | 83.1 | 57.9 | 73.7 |
-| sanecache (S3FIFO) | **89.1** | 71.3 | **81.0** |
-| otter v2 | 88.9 | **71.5** | 80.9 |
-| theine | 89.0 | 71.2 | 80.7 |
+| sanecache (ClearOnFull) | 83.1 | 58.0 | 73.7 |
+| sanecache (S3FIFO) | **89.1** | 71.4 | **81.0** |
+| otter v2 | 88.9 | **71.5** | 80.8 |
+| theine | 89.0 | 71.3 | 80.6 |
 | ristretto v2 | 87.4 | 68.7 | 78.9 |
 | sturdyc | 84.9 | 61.6 | 75.3 |
 | golang-lru `expirable` | 87.3 | 65.8 | 78.0 |
 | ttlcache v3 | 87.3 | 65.8 | 78.0 |
 
-When the hot set fits, policies differ by under 2 points. When it does not, W-TinyLFU is
-worth 5.7 points over LRU, and that much upstream traffic outweighs every nanosecond above.
-`S3FIFO` gets the same within a fraction of a point, at the price of a `ClearOnFull` read,
-and without admission: a `Set` is still always stored. `ClearOnFull` pays 7.9 points for its
-cheap reads; sturdyc, dropping a full shard's oldest tenth at once, pays 4.2.
+The workloads illustrate the trade-off rather than a universal ranking: an
+admission policy or `S3FIFO` can retain a different working set than LRU or
+`ClearOnFull`. Hit rates depend on the request distribution and should be measured
+against real traffic when possible.
 
 ### The features are not the difference either
 
-As of otter v2.3.0, [theine](https://github.com/Yiling-J/theine-go) v0.6.2,
-[sturdyc](https://github.com/viccon/sturdyc) v1.1.6 and ttlcache v3.4.1:
+As of otter v2.4.0, [theine](https://github.com/Yiling-J/theine-go) v0.6.3,
+[sturdyc](https://github.com/viccon/sturdyc) v1.2.0 and ttlcache v3.4.1:
 
 | | one load per key | batch load | refresh ahead | budget by cost | "not found" remembered | value over budget |
 |---|---|---|---|---|---|---|

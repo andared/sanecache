@@ -6,6 +6,11 @@ While the major version is 0, the public API may change in any release.
 
 ## [Unreleased]
 
+### Documentation
+
+- Correct the v0.9.1 installation and changelog links, and refresh the comparison
+  benchmarks with the current dependency versions and recorded measurement conditions.
+
 ## [0.9.1] - 2026-12-10
 
 ### Changed
